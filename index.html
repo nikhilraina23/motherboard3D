@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWERX H81 — 360° Interactive 3D Motherboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 3D Viewport -->
+  <div id="canvas-container"></div>
+
+
+
+  <!-- Right Inspector Panel -->
+  <aside id="inspector" class="inspector-panel">
+    <div class="inspector-header">
+      <span class="dot"></span>
+      <h2 id="part-title">Motherboard Overview</h2>
+    </div>
+    <p id="part-desc">
+      Rotate 360° to explore the Micro-ATX POWERX H81 motherboard recreated from the 7-angle visual reference. Click on any labeled hardware component or use the quick-view buttons below.
+    </p>
+    <div class="spec-grid" id="part-specs">
+      <div class="spec-item"><span class="label">Form Factor</span><span class="val">Micro-ATX (17 × 19 cm)</span></div>
+      <div class="spec-item"><span class="label">PCB Color</span><span class="val">Matte Dark Brown-Black</span></div>
+      <div class="spec-item"><span class="label">Socket</span><span class="val">LGA 1150 (with Backplate)</span></div>
+      <div class="spec-item"><span class="label">Memory</span><span class="val">2 × DDR3 DIMM Slots</span></div>
+    </div>
+    <div class="toggle-row">
+      <label class="toggle-btn">
+        <input type="checkbox" id="toggle-rotate" checked />
+        <span>Auto-Rotate 360°</span>
+      </label>
+      <label class="toggle-btn">
+        <input type="checkbox" id="toggle-wireframe" />
+        <span>Wireframe</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- Bottom Camera Angle Bar -->
+  <nav class="camera-bar" aria-label="Camera Views">
+    <button data-view="iso" class="active">3/4 Hero</button>
+    <button data-view="top">1. Top (Front)</button>
+    <button data-view="bottom">2. Back (Underside)</button>
+    <button data-view="rear">3. Rear I/O</button>
+    <button data-view="front">4. Power &amp; RAM</button>
+    <button data-view="left">5. Expansion Edge</button>
+    <button data-view="right">6. VRM Edge</button>
+    <button data-view="angle_bottom">7. Angled Bottom</button>
+  </nav>
+
+  <!-- Loading Overlay -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Building 3D POWERX H81 Motherboard...</p>
+  </div>
+
+  <!-- Hover Label -->
+  <div id="hover-label" class="hover-label"></div>
+
+  <!-- Bottom Description Panel -->
+  <div id="bottom-desc" class="bottom-desc-panel">
+    <div class="bottom-desc-content">
+      <h3 id="bottom-title">Hover over a component</h3>
+      <p id="bottom-text">Move your mouse over any motherboard component to see its details here.</p>
+    </div>
+  </div>
+
+  <!-- Three.js & OrbitControls via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/motherboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
